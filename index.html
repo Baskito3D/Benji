@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise !</title>
+    <style>
+        body {
+            background-color: #000; /* Fond noir pour faire ressortir l'image */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Prend toute la hauteur de l'écran */
+            margin: 0;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        /* Le style de la pochette d'album */
+        #pochette {
+            width: 100%;       /* Prend 100% de la largeur du téléphone */
+            max-width: 350px; /* Ne devient pas trop géant sur PC */
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2); /* Petite ombre */
+            cursor: pointer;  /* Affiche une main sur PC */
+            transition: transform 0.2s; /* Animation douce au clic */
+        }
+
+        /* Petit effet quand on clique */
+        #pochette:active {
+            transform: scale(0.95);
+        }
+
+        p {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Le lecteur audio est là, mais caché (pas d'attribut "controls") -->
+    <audio id="mon-audio" src="Caroline.mp3"></audio>
+
+    <!-- L'image qui sert de bouton -->
+    <img id="pochette" src="Benji2.png" alt="Pochette Album" onclick="toggleMusique()">
+
+    
+
+    <script>
+        var audio = document.getElementById("mon-audio");
+        var image = document.getElementById("pochette");
+        var isPlaying = false;
+
+        function toggleMusique() {
+            if (isPlaying) {
+                // Si ça joue, on met en pause
+                audio.pause();
+                isPlaying = false;
+            } else {
+                // Si c'est en pause, on lance
+                audio.play();
+                isPlaying = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
